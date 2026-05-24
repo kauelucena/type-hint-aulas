@@ -1,0 +1,13 @@
+on: [push]
+jobs:
+  meu_job_de_tipagem:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v3
+
+      - name: O Guardião do Mypy
+        uses: jashparekh/mypy-action@v3
+        with:
+          mypy_config_file: mypy.ini
+          requirements: requirements.txt
